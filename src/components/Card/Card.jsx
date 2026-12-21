@@ -1,14 +1,21 @@
-import { useId } from 'react'
+import { useId } from "react";
 
-export default function Card({ color, category }) {
-  const clipId = useId()
+const topicColors = {
+  "Web Design": "_orange",
+  Research: "_green",
+  Copywriting: "_purple",
+};
+
+export default function Card({ topic, title, date }) {
+  const clipId = useId();
+  const color = topicColors[topic] ?? "_gray";
 
   return (
     <div className="cards__item">
       <div className="cards__card card">
         <div className="card__group">
           <div className={`card__theme ${color}`}>
-            <p className={color}>{category}</p>
+            <p className={color}>{topic}</p>
           </div>
           <a href="#popBrowse" target="_self">
             <div className="card__btn">
@@ -21,7 +28,7 @@ export default function Card({ color, category }) {
 
         <div className="card__content">
           <a href="" target="_blank">
-            <h3 className="card__title">Название задачи</h3>
+            <h3 className="card__title">{title}</h3>
           </a>
           <div className="card__date">
             <svg
@@ -52,10 +59,10 @@ export default function Card({ color, category }) {
                 </clipPath>
               </defs>
             </svg>
-            <p>30.10.23</p>
+            <p>{date}</p>
           </div>
         </div>
       </div>
     </div>
-  )
+  );
 }

@@ -1,6 +1,9 @@
-import PopUser from '../PopUser/PopUser.jsx'
+import { useState } from "react";
+import PopUser from "../PopUser/PopUser.jsx";
 
 export default function Header() {
+  const [isUserOpen, setIsUserOpen] = useState(false);
+
   return (
     <header className="header">
       <div className="container">
@@ -19,13 +22,19 @@ export default function Header() {
             <button className="header__btn-main-new _hover01" id="btnMainNew">
               <a href="#popNewCard">Создать новую задачу</a>
             </button>
-            <a href="#user-set-target" className="header__user _hover02">
+            <button
+              type="button"
+              className="header__user _hover02"
+              aria-expanded={isUserOpen}
+              onClick={() => setIsUserOpen((isOpen) => !isOpen)}
+            >
               Ivan Ivanov
-            </a>
-            <PopUser />
+            </button>
+
+            {isUserOpen && <PopUser />}
           </nav>
         </div>
       </div>
     </header>
-  )
+  );
 }
